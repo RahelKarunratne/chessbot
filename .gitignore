@@ -1,0 +1,6 @@
+
+.venv/
+*.npz
+*.pgn
+*.zst
+*.pt
