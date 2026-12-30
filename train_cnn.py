@@ -13,7 +13,7 @@ class ChessCNN(nn.Module):
         self.material = nn.Linear(1, 1)
         layers, channels = [], 17
         for _ in range(5):  # 5 layers of 3x3 filters see an 11x11 area
-            layers += [nn.Conv2d(channels, 32, 3, padding=1), nn.ReLU()]
+            layers += [nn.Conv2d(channels, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU()]
             channels = 32
         self.body = nn.Sequential(
             *layers,
@@ -25,7 +25,6 @@ class ChessCNN(nn.Module):
         with torch.no_grad():
             self.material.weight.fill_(0.5)
             self.material.bias.zero_()
-            self.body[-1].weight.zero_()
             self.body[-1].bias.zero_()
 
     def forward(self, x):
@@ -39,7 +38,7 @@ if __name__ == "__main__":
     x_val, y_val = load("val")
     loss_fn = nn.MSELoss()
     model = ChessCNN()
-    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
     best = float("inf")
     for epoch in range(1, 16):
         model.train()

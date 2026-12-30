@@ -26,4 +26,4 @@ if __name__ == "__main__":
     network_bot = make_minimax(2, evaluate=network_eval)
     network_bot.__name__ = "network_d2"
     with open("games_network.pgn", "w") as f:
-        print(match(network_bot, make_minimax(2), games=20, pgn_file=f))
+        print(match(network_bot, make_minimax(2), games=100, pgn_file=f))

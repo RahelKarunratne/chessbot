@@ -62,7 +62,9 @@ def save(games, name):
 
 if __name__ == "__main__":
     random.seed(42)
-    games = build(sys.argv[1])
+    games = []
+    for path in sys.argv[1:]:
+        games += build(path, max_games=30000 - len(games))
     random.shuffle(games)  # split by GAME, never by position
     a, b = int(0.8 * len(games)), int(0.9 * len(games))
     save(games[:a], "train")
